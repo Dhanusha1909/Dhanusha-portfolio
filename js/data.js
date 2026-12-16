@@ -11,7 +11,7 @@ const DATA = {
   stats: [
     { n: 9.1, dec: 1, l: "CGPA" },
     { n: 1, dec: 0, l: "National AI hackathon first prize" },
-    { n: 10, dec: 0, l: "Projects shipped" }
+    { n: 20, dec: 0, l: "Projects shipped" }
   ],
   about: "I'm a web developer and speaker who believes in the power of design, clean code and positive words. I build responsive, user-friendly interfaces and AI-driven tools that solve real problems, and I use my voice to motivate others toward growth and confidence. Curiosity and continuous learning drive everything I build.",
   services: [
@@ -50,10 +50,15 @@ const DATA = {
       desc: "Interactive memory game with smooth card-flip animation and score tracking, showing off JavaScript, CSS animation and responsive design.",
       stack: ["JavaScript", "CSS animation"],
       links: [["Live", "https://dhanusha1909.github.io/Memory-game/"]], hue: [290, 40] },
-    { id: "medchron", type: "ai", name: "Medical Chronology Report", tag: "Healthcare tool",
+    { id: "medchrono", type: "ai", name: "Medical Chronology Report", tag: "Healthcare tool",
       desc: "Analyses patient medical records and generates structured chronological reports so clinical history can be reviewed quickly.",
       stack: ["Document analysis", "Reporting"],
-      links: [], hue: [180, 120] }
+      links: [], hue: [180, 120] },
+      { id: "cadforensic", type: "cryptography", name: "CAD Forensic Report Generation", tag: "Digital manufacturing security",
+  desc: "AI-based security system that detects tampering in CAD/STL models. An onion-hash tree (shells and angular sectors, with PCA pose normalization) pinpoints which region changed, an IsolationForest scores how abnormal each region is, and a KD-tree locates changed vertices and faces. It outputs a verdict (authentic, suspicious or tampered), a 3D render with the affected area highlighted, and a plain-English forensic report. Includes a CLI and a Flask web app.",
+  stack: ["Python", "NumPy", "scikit-learn", "Flask", "Matplotlib", "IsolationForest"],
+  links: [["Code", "https://github.com/Dhanusha1909/CAD_FORENSIC_Report_Generation"]], hue: [200, 280] }
+    
   ],
   /* Extra Q&A the assistant can use. Write in first person. */
   faq: [
