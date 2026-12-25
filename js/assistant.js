@@ -8,14 +8,27 @@ function buildChunks() {
   DATA.faq.forEach(f => c.push({ keys: f.k, text: f.a }));
   DATA.projects.forEach(p => {
     const links = p.links.map(l => `${l[0]}: ${l[1]}`).join("  ");
-    c.push({ keys: `${p.name} ${p.tag} ${p.type === "ai" ? "ai machine learning nlp" : "web"} ${p.stack.join(" ")} project`,
+    c.push({ keys: `${p.name} ${p.tag} ${p.type === "ai" ? "ai machine learning nlp" : p.type} ${p.stack.join(" ")} project`,
       text: `${p.name} (${p.tag}). ${p.desc} Built with ${p.stack.join(", ")}.${links ? " " + links : ""}` });
   });
   c.push({ keys: "projects work built portfolio list all", text: "I've built " + DATA.projects.map(p => p.name).join(", ") + ". Ask me about any of them, or filter them in the Projects section." });
+  (DATA.achievements || []).forEach(a => {
+    c.push({ keys: `${a.title} ${a.rank} ${a.issuer} ${a.category}`,
+      text: `${a.rank} — ${a.title} (${a.issuer}). ${a.summary}` });
+  });
+  (DATA.experience || []).forEach(x => {
+    c.push({ keys: `${x.role} ${x.org} internship experience trainee`,
+      text: `${x.role} at ${x.org} (${x.duration}). ${x.summary} Stack: ${x.stack.join(", ")}.` });
+  });
+  (DATA.certificates || []).forEach(cert => {
+    c.push({ keys: `${cert.title} ${cert.issuer} ${(cert.skills || []).join(" ")}`,
+      text: `Certificate: ${cert.title} issued by ${cert.issuer}${cert.date ? " (" + cert.date + ")" : ""}.${cert.url ? " Verify: " + cert.url : ""}` });
+  });
   Object.entries(DATA.skills).forEach(([g, s]) => c.push({ keys: `${g} ${s.join(" ")}`, text: `${g}: ${s.join(", ")}.` }));
   c.push({ keys: "skills tech stack technologies languages know use", text: "My core stack is " + Object.values(DATA.skills).flat().join(", ") + "." });
   c.push({ keys: "about yourself background story", text: DATA.about });
   c.push({ keys: "github code repository repo source", text: `My code is on GitHub: ${DATA.github}` });
+  if (DATA.linkedin) c.push({ keys: "linkedin profile certificates certifications network", text: `My LinkedIn profile (including live certificates): ${DATA.linkedin}` });
   return c.map(x => ({ ...x, t: tok(x.keys + " " + x.text) }));
 }
 
@@ -65,7 +78,7 @@ if (typeof document !== "undefined") {
   $("ai-close").onclick = () => toggle(false);
   form.onsubmit = e => { e.preventDefault(); const q = input.value.trim(); if (q) { input.value = ""; ask(q); } };
   add("Hi, I'm Dhanusha's AI assistant. Ask me about her projects, skills or how to get in touch.", "bot");
-  ["Tell me about RootCauseAI", "What are your skills?", "Are you open to work?"].forEach(q => {
+  ["Tell me about RootCauseAI", "What are your achievements?", "What are your skills?", "Are you open to work?"].forEach(q => {
     const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = q; b.onclick = () => ask(q); $("ai-chips").appendChild(b);
   });
   window.openAssistant = () => toggle(true);

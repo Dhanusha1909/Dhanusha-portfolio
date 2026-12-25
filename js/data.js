@@ -60,14 +60,115 @@ const DATA = {
   links: [["Code", "https://github.com/Dhanusha1909/CAD_FORENSIC_Report_Generation"]], hue: [200, 280] }
     
   ],
+  /* Achievements, Certifications & Verified Milestones (from CV + LinkedIn).
+     Add your LinkedIn certificates inside `certificates` using the template below. */
+  achievements: [
+    {
+      id: "cipher-ai",
+      category: "hackathons",
+      tier: "gold",
+      rank: "1st Prize",
+      title: "Cipher AI Hackathon",
+      issuer: "National-Level AI Hackathon",
+      meta: "Winner among 15+ teams",
+      projectId: "gaia",
+      projectLabel: "Sustainable GAIA",
+      featured: true,
+      icon: "trophy",
+      summary: "Won 1st Prize for architecting Sustainable GAIA — an AI-driven environmental compliance platform that screens reports for environmental harm and enables anonymous citizen complaint tracking.",
+      highlights: [
+        "1st Place out of 15+ competing teams",
+        "AI-automated environmental compliance screening",
+        "Privacy-preserving anonymous complaint reporting"
+      ]
+    },
+    {
+      id: "aptibyte",
+      category: "competitions",
+      tier: "gold",
+      rank: "1st Prize",
+      title: "Aptibyte Competition",
+      issuer: "Technical & Aptitude Contest",
+      meta: "Champion · Analytical Excellence",
+      featured: true,
+      icon: "crown",
+      summary: "Secured 1st Prize by demonstrating standout quantitative reasoning, speed, and analytical problem-solving under competitive conditions.",
+      highlights: [
+        "Top finisher in quantitative & logical reasoning",
+        "Strong algorithmic and analytical problem-solving",
+        "Consistent performance under timed rounds"
+      ]
+    },
+    {
+      id: "intra-hackathon",
+      category: "hackathons",
+      tier: "bronze",
+      rank: "3rd Prize",
+      title: "Intra-College Hackathon",
+      issuer: "Government College of Engineering, Srirangam",
+      meta: "Campus Innovation Award",
+      projectId: "exam",
+      projectLabel: "Exam Hall Allocation",
+      icon: "medal",
+      summary: "Awarded 3rd Prize for building the Exam Hall Allocation System — automating conflict-free seating across rooms, capacities, and branches to solve a real campus challenge.",
+      highlights: [
+        "Dynamic conflict-free seating allocation logic",
+        "Room capacity & branch distribution balancing",
+        "Built to streamline real campus examination ops"
+      ]
+    },
+    {
+      id: "best-academic",
+      category: "academic",
+      tier: "cyan",
+      rank: "Top Merit",
+      title: "Best Academic Performer",
+      issuer: "Government College of Engineering, Srirangam",
+      meta: "B.E. CSE · CGPA 9.1 / 10.0",
+      icon: "star",
+      summary: "Recognized for consistent academic excellence in B.E. Computer Science and Engineering (2023–2027), maintaining a CGPA of 9.1/10.0 alongside active project building.",
+      highlights: [
+        "9.1 / 10.0 cumulative GPA in B.E. CSE",
+        "Batch 2023–2027 consistent top performer",
+        "Balanced academic merit with national hackathons"
+      ]
+    }
+  ],
+  experience: [
+    {
+      id: "medchrono-intern",
+      role: "Internship Trainee",
+      org: "Medchrono Private Limited",
+      duration: "1 Month",
+      projectId: "medchrono",
+      projectLabel: "Medical Chronology Report",
+      summary: "Developed a Medical Report Analyzer in Python that automates parsing of patient medical records, extracts key health indicators, flags abnormalities, and generates structured health insights.",
+      stack: ["Python", "Data Processing", "Medical Analytics"]
+    }
+  ],
+  /* Paste your LinkedIn Licenses & Certifications here anytime:
+     {
+       id: "cert-slug",
+       title: "Certificate Title",
+       issuer: "Issuing Organization (e.g., NPTEL, Coursera, Oracle, AWS)",
+       date: "Month Year",
+       credentialId: "Optional ID",
+       url: "https://verification-url",
+       skills: ["Skill 1", "Skill 2"],
+       accent: "violet" // violet | cyan | gold
+     }
+  */
+  certificates: [],
   /* Extra Q&A the assistant can use. Write in first person. */
   faq: [
-    { k: "hello hi hey who are you introduce yourself", a: "Hi, I'm Dhanusha's AI assistant. I answer on her behalf using what's on this portfolio: her projects, skills, achievements and how to reach her. What would you like to know?" },
-    { k: "education college university degree cgpa marks studying study", a: "I'm a Computer Science undergraduate with a CGPA of 9.1, specialising in full-stack web development and AI-powered applications." },
-    { k: "achievement award hackathon prize won winner", a: "I won First Prize at a National Level AI Hackathon." },
+    { k: "hello hi hey who are you introduce yourself", a: "Hi, I'm Dhanusha's AI assistant. I answer on her behalf using what's on this portfolio. What would you like to know?" },
+    { k: "education college university degree cgpa marks studying study srirangam", a: "I'm pursuing B.E. in Computer Science and Engineering (2023–2027) at Government College of Engineering, Srirangam with a CGPA of 9.1/10.0, and I was recognized as Best Academic Performer." },
+    { k: "achievement achievements honor honors award awards hackathon prize won winner trophy medal", a: "I've won 1st Prize at the Cipher AI Hackathon (competing against 15+ teams with Sustainable GAIA), 1st Prize at the Aptibyte Competition, 3rd Prize at the Intra-College Hackathon (for Exam Hall Allocation System), and recognition as Best Academic Performer (CGPA 9.1)." },
+    { k: "certificate certification credential license linkedin course badge", a: "You can view my full live list of licenses and certifications on LinkedIn: https://www.linkedin.com/in/dhanusha-baskaran-6bb877297/" },
+    { k: "internship experience medchrono trainee work", a: "I completed a 1-month Internship Trainee role at Medchrono Private Limited, where I built a Python-based Medical Report Analyzer to parse patient reports, flag abnormalities, and generate structured health insights." },
     { k: "speaker speaking talk public motivate", a: "Besides coding, I'm an inspiring speaker. I use my voice to motivate others toward growth and confidence." },
     { k: "hire hiring available availability job internship work opportunity freelance", a: "I'm open to internships, jobs and collaborations in full-stack and AI development. Use the contact form below or email me and I'll get back to you." },
-    { k: "contact email reach message connect", a: "You can reach me through the contact form at the bottom of this page, or via GitHub and the email listed there." },
+    { k: "contact email reach message connect linkedin", a: "You can reach me through the contact form at the bottom of this page, via LinkedIn (https://www.linkedin.com/in/dhanusha-baskaran-6bb877297/), GitHub, or email (dhanusha10a@gmail.com)." },
     { k: "cv resume download", a: "You can download my CV with the Download CV button at the top of the page." },
     { k: "services offer do help build", a: "I build responsive websites, AI-powered applications (NLP, clustering, retrieval) and solve real-world problems with clean, logical code." }
   ]

@@ -18,7 +18,7 @@
 <header class="nav">
   <a class="brand" href="#home">Dhanusha</a>
   <nav>
-    <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+    <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#achievements">Achievements</a><a href="#contact">Contact</a>
   </nav>
   <button id="theme" class="icon-btn" aria-label="Switch between dark and light theme">◐</button>
 </header>
@@ -64,6 +64,38 @@
   <div class="projects" id="project-grid"></div>
 </section>
 
+<section id="achievements" class="block achievements-section">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">Recognition &amp; Credentials</p>
+      <h2>Achievements &amp; Certificates</h2>
+    </div>
+    <div class="ach-summary" id="ach-summary" aria-label="Achievement highlights"></div>
+  </div>
+  <p class="about">Wins from hackathons, competitive problem-solving, academic merit, industry experience, and continuous learning credentials. Click any award to inspect its interactive plaque.</p>
+
+  <div class="ach-controls">
+    <div class="filters ach-tabs" id="ach-filters" role="tablist" aria-label="Filter achievements and certificates">
+      <button type="button" role="tab" aria-selected="true" class="on" data-af="all">All</button>
+      <button type="button" role="tab" aria-selected="false" data-af="hackathons">Hackathons</button>
+      <button type="button" role="tab" aria-selected="false" data-af="competitions">Competitions</button>
+      <button type="button" role="tab" aria-selected="false" data-af="academic">Academic</button>
+      <button type="button" role="tab" aria-selected="false" data-af="certificates">Certificates</button>
+    </div>
+  </div>
+
+  <div id="ach-panel" role="tabpanel" aria-live="polite">
+    <div class="ach-grid" id="ach-grid"></div>
+    <div class="cert-section" id="cert-section">
+      <div class="cert-head">
+        <h3>Licenses, Certificates &amp; Experience</h3>
+        <span class="cert-sub">Verified credentials &amp; hands-on milestones</span>
+      </div>
+      <div class="cert-grid" id="cert-grid"></div>
+    </div>
+  </div>
+</section>
+
 <section id="contact" class="block contact">
   <h2>Let's work together</h2>
   <p class="about">Have an internship, project or speaking invitation in mind? Send a message and I'll reply.</p>
@@ -77,6 +109,28 @@
 </main>
 
 <footer>© <span id="year"></span> Dhanusha Baskaran. All rights reserved.</footer>
+
+<dialog id="award-modal" class="award-modal" aria-labelledby="modal-title">
+  <div class="plaque" id="modal-plaque">
+    <button type="button" id="modal-close" class="icon-btn modal-close" aria-label="Close credential view">✕</button>
+    <div class="plaque-glow" aria-hidden="true"></div>
+    <div class="plaque-border">
+      <div class="plaque-top">
+        <span class="plaque-icon" id="modal-icon" aria-hidden="true"></span>
+        <div>
+          <span class="plaque-rank" id="modal-rank"></span>
+          <p class="plaque-issuer" id="modal-issuer"></p>
+        </div>
+      </div>
+      <p class="plaque-presented">Presented to <strong>Dhanusha Baskaran</strong></p>
+      <h3 id="modal-title"></h3>
+      <p class="plaque-meta" id="modal-meta"></p>
+      <p class="plaque-desc" id="modal-desc"></p>
+      <ul class="plaque-list" id="modal-highlights"></ul>
+      <div class="plaque-actions" id="modal-actions"></div>
+    </div>
+  </div>
+</dialog>
 
 <button id="ai-fab" aria-expanded="false" aria-controls="ai-panel"><span>D</span> Ask Dhanusha</button>
 <aside id="ai-panel" hidden aria-label="Dhanusha AI assistant">
