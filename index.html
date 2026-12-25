@@ -7,108 +7,230 @@
 <meta name="description" content="Portfolio of Dhanusha Baskaran: full-stack developer, AI application builder and national AI hackathon winner.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div id="progress"></div>
+<div id="progress" aria-hidden="true"></div>
+<div class="aurora" aria-hidden="true">
+  <span class="orb orb-1"></span>
+  <span class="orb orb-2"></span>
+  <span class="orb orb-3"></span>
+</div>
+<div class="grid-bg" aria-hidden="true"></div>
 <canvas id="bg" aria-hidden="true"></canvas>
 <div id="glow" aria-hidden="true"></div>
 
-<header class="nav">
-  <a class="brand" href="#home">Dhanusha</a>
-  <nav>
-    <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#achievements">Achievements</a><a href="#contact">Contact</a>
-  </nav>
-  <button id="theme" class="icon-btn" aria-label="Switch between dark and light theme">◐</button>
+<header class="nav-wrap">
+  <div class="nav">
+    <a class="brand" href="#home">
+      <span class="brand-mark" aria-hidden="true">DB</span>
+      <span class="brand-name">Dhanusha</span>
+    </a>
+    <nav id="site-nav" aria-label="Primary navigation">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button id="theme" class="icon-btn" type="button" aria-label="Switch between dark and light theme"></button>
+      <button id="menu-btn" class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+    </div>
+  </div>
 </header>
 
 <main>
-<section id="home" class="hero">
-  <div class="hero-text">
-    <p class="hello">Hello, I'm</p>
-    <h1>Dhanusha Baskaran</h1>
-    <p class="role"><span id="typed"></span><span class="caret"></span></p>
-    <p class="lead" id="summary"></p>
-    <div class="cta">
-      <a class="btn primary" href="#projects">See my projects</a>
-      <button class="btn" onclick="openAssistant()">Ask my AI assistant</button>
-      <a class="btn ghost" id="cv" href="#" download>Download CV</a>
-    </div>
-    <div class="socials" id="socials"></div>
-  </div>
-  <div class="hero-photo">
-    <div class="ring"></div>
-    <img id="photo" alt="Portrait of Dhanusha Baskaran">
-  </div>
-</section>
-
-<section class="stats" id="stats"></section>
-
-<section id="about" class="block">
-  <h2>About me</h2>
-  <p class="about" id="about-text"></p>
-  <div class="grid3" id="services"></div>
-</section>
-
-<section id="skills" class="block">
-  <h2>Skills</h2>
-  <div class="grid2" id="skill-groups"></div>
-</section>
-
-<section id="projects" class="block">
-  <h2>Projects</h2>
-  <div class="filters" id="filters" role="tablist">
-    <button class="on" data-f="all">All</button><button data-f="ai">AI</button><button data-f="web">Web</button><button data-f="cryptography">Cryptography</button>
-  </div>
-  <div class="projects" id="project-grid"></div>
-</section>
-
-<section id="achievements" class="block achievements-section">
-  <div class="section-head">
-    <div>
-      <p class="eyebrow">Recognition &amp; Credentials</p>
-      <h2>Achievements &amp; Certificates</h2>
-    </div>
-    <div class="ach-summary" id="ach-summary" aria-label="Achievement highlights"></div>
-  </div>
-  <p class="about">Wins from hackathons, competitive problem-solving, academic merit, industry experience, and continuous learning credentials. Click any award to inspect its interactive plaque.</p>
-
-  <div class="ach-controls">
-    <div class="filters ach-tabs" id="ach-filters" role="tablist" aria-label="Filter achievements and certificates">
-      <button type="button" role="tab" aria-selected="true" class="on" data-af="all">All</button>
-      <button type="button" role="tab" aria-selected="false" data-af="hackathons">Hackathons</button>
-      <button type="button" role="tab" aria-selected="false" data-af="competitions">Competitions</button>
-      <button type="button" role="tab" aria-selected="false" data-af="academic">Academic</button>
-      <button type="button" role="tab" aria-selected="false" data-af="certificates">Certificates</button>
-    </div>
-  </div>
-
-  <div id="ach-panel" role="tabpanel" aria-live="polite">
-    <div class="ach-grid" id="ach-grid"></div>
-    <div class="cert-section" id="cert-section">
-      <div class="cert-head">
-        <h3>Licenses, Certificates &amp; Experience</h3>
-        <span class="cert-sub">Verified credentials &amp; hands-on milestones</span>
+  <section id="home" class="hero">
+    <div class="hero-text">
+      <div class="availability">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>Open to internships &amp; AI collaborations · GCE Srirangam</span>
       </div>
-      <div class="cert-grid" id="cert-grid"></div>
+      <p class="hello">Hello, I'm</p>
+      <h1>Dhanusha<br><span class="h1-accent">Baskaran</span></h1>
+      <p class="role"><span id="typed"></span><span class="caret" aria-hidden="true"></span></p>
+      <p class="lead" id="summary"></p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">
+          <span>Explore projects</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <button class="btn glass" type="button" onclick="openAssistant()">
+          <span class="spark-dot" aria-hidden="true">✦</span>
+          <span>Ask my AI assistant</span>
+        </button>
+        <a class="btn ghost" id="cv" href="#" download>
+          <span>Download CV</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </a>
+      </div>
+      <div class="socials" id="socials"></div>
     </div>
-  </div>
-</section>
 
-<section id="contact" class="block contact">
-  <h2>Let's work together</h2>
-  <p class="about">Have an internship, project or speaking invitation in mind? Send a message and I'll reply.</p>
-  <form id="contact-form">
-    <input name="name" placeholder="Your name" required aria-label="Your name">
-    <input name="email" type="email" placeholder="Your email" required aria-label="Your email">
-    <textarea name="msg" rows="4" placeholder="Your message" required aria-label="Your message"></textarea>
-    <button class="btn primary" type="submit">Send message</button>
-  </form>
-</section>
+    <div class="hero-visual">
+      <div class="halo halo-outer" aria-hidden="true"></div>
+      <div class="hero-photo">
+        <div class="ring" aria-hidden="true"></div>
+        <img id="photo" alt="Portrait of Dhanusha Baskaran">
+      </div>
+      <div class="float-badge fb-1" aria-hidden="true">
+        <span class="fb-dot gold"></span>
+        <div><strong>1st Prize</strong><small>Cipher AI Hackathon</small></div>
+      </div>
+      <div class="float-badge fb-2" aria-hidden="true">
+        <span class="fb-dot cyan"></span>
+        <div><strong>9.1 / 10</strong><small>B.E. CSE CGPA</small></div>
+      </div>
+      <div class="float-badge fb-3" aria-hidden="true">
+        <span class="fb-dot violet"></span>
+        <div><strong>20+ Built</strong><small>Web &amp; AI Systems</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-wrap" aria-label="Key highlights">
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marquee-track"></div>
+  </div>
+
+  <section id="about" class="block">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">01 / About Me</p>
+        <h2>Engineering with clarity &amp; purpose</h2>
+      </div>
+    </div>
+    <div class="about-layout">
+      <div class="about-story card spotlight">
+        <p class="about-lead" id="about-text"></p>
+        <div class="edu-chip">
+          <div class="edu-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+          <div>
+            <strong>Government College of Engineering, Srirangam</strong>
+            <span>B.E. Computer Science &amp; Engineering · 2023 – 2027 · CGPA 9.1 / 10.0</span>
+          </div>
+        </div>
+      </div>
+      <div class="service-stack" id="services"></div>
+    </div>
+  </section>
+
+  <section id="skills" class="block">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">02 / Technical Arsenal</p>
+        <h2>Skills &amp; Technologies</h2>
+      </div>
+      <p class="section-note">Full-stack craft paired with applied AI &amp; retrieval systems.</p>
+    </div>
+    <div class="skills-grid" id="skill-groups"></div>
+  </section>
+
+  <section id="projects" class="block">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">03 / Selected Work</p>
+        <h2>Featured Projects</h2>
+      </div>
+      <div class="filters segmented" id="filters" role="tablist" aria-label="Filter projects">
+        <button type="button" role="tab" aria-selected="true" class="on" data-f="all">All</button>
+        <button type="button" role="tab" aria-selected="false" data-f="ai">AI</button>
+        <button type="button" role="tab" aria-selected="false" data-f="web">Web</button>
+        <button type="button" role="tab" aria-selected="false" data-f="cryptography">Cryptography</button>
+      </div>
+    </div>
+    <div class="projects" id="project-grid"></div>
+  </section>
+
+  <section id="achievements" class="block achievements-section">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">04 / Recognition &amp; Credentials</p>
+        <h2>Achievements &amp; Certificates</h2>
+      </div>
+      <div class="ach-summary" id="ach-summary" aria-label="Achievement highlights"></div>
+    </div>
+    <p class="about">Wins from hackathons, competitive problem-solving, academic merit, industry experience, and continuous learning credentials. Click any award to inspect its interactive plaque.</p>
+
+    <div class="ach-controls">
+      <div class="filters segmented ach-tabs" id="ach-filters" role="tablist" aria-label="Filter achievements and certificates">
+        <button type="button" role="tab" aria-selected="true" class="on" data-af="all">All</button>
+        <button type="button" role="tab" aria-selected="false" data-af="hackathons">Hackathons</button>
+        <button type="button" role="tab" aria-selected="false" data-af="competitions">Competitions</button>
+        <button type="button" role="tab" aria-selected="false" data-af="academic">Academic</button>
+        <button type="button" role="tab" aria-selected="false" data-af="certificates">Certificates</button>
+      </div>
+    </div>
+
+    <div id="ach-panel" role="tabpanel" aria-live="polite">
+      <div class="ach-grid" id="ach-grid"></div>
+      <div class="cert-section" id="cert-section">
+        <div class="cert-head">
+          <h3>Licenses, Certificates &amp; Experience</h3>
+          <span class="cert-sub">Verified credentials &amp; hands-on milestones</span>
+        </div>
+        <div class="cert-grid" id="cert-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="block contact-section">
+    <div class="contact-card spotlight">
+      <div class="contact-copy">
+        <p class="eyebrow">05 / Get In Touch</p>
+        <h2>Let's build something <span class="text-gradient">extraordinary</span></h2>
+        <p class="about">Have an internship, freelance build, AI project, or speaking invitation in mind? Reach out directly and I'll reply soon.</p>
+        <button type="button" class="copy-email" id="copy-email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span id="email-text">dhanusha10a@gmail.com</span>
+          <span class="copy-tag" id="copy-tag">Copy</span>
+        </button>
+        <div class="contact-links" id="contact-links"></div>
+      </div>
+      <form id="contact-form" class="contact-form">
+        <label class="field">
+          <span>Your name</span>
+          <input name="name" placeholder="Ada Lovelace" required autocomplete="name">
+        </label>
+        <label class="field">
+          <span>Your email</span>
+          <input name="email" type="email" placeholder="you@example.com" required autocomplete="email">
+        </label>
+        <label class="field">
+          <span>Message</span>
+          <textarea name="msg" rows="4" placeholder="Tell me about the role, project, or idea..." required></textarea>
+        </label>
+        <button class="btn primary submit-btn" type="submit">
+          <span>Send message</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+        </button>
+      </form>
+    </div>
+  </section>
 </main>
 
-<footer>© <span id="year"></span> Dhanusha Baskaran. All rights reserved.</footer>
+<footer class="footer">
+  <div class="footer-inner">
+    <a class="brand" href="#home">
+      <span class="brand-mark" aria-hidden="true">DB</span>
+      <span class="brand-name">Dhanusha Baskaran</span>
+    </a>
+    <p class="footer-copy">© <span id="year"></span> Dhanusha Baskaran · Crafted with code &amp; curiosity.</p>
+    <a class="back-top" href="#home" aria-label="Back to top">
+      <span>Top</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+    </a>
+  </div>
+</footer>
 
 <dialog id="award-modal" class="award-modal" aria-labelledby="modal-title">
   <div class="plaque" id="modal-plaque">
@@ -132,12 +254,24 @@
   </div>
 </dialog>
 
-<button id="ai-fab" aria-expanded="false" aria-controls="ai-panel"><span>D</span> Ask Dhanusha</button>
+<button id="ai-fab" type="button" aria-expanded="false" aria-controls="ai-panel">
+  <span class="fab-avatar" aria-hidden="true">D</span>
+  <span>Ask Dhanusha</span>
+</button>
 <aside id="ai-panel" hidden aria-label="Dhanusha AI assistant">
-  <div class="ai-head"><div><strong>Dhanusha</strong><small>AI assistant · answers from this portfolio</small></div><button id="ai-close" class="icon-btn" aria-label="Close assistant">✕</button></div>
+  <div class="ai-head">
+    <div class="ai-title">
+      <span class="fab-avatar sm" aria-hidden="true">D</span>
+      <div><strong>Dhanusha AI</strong><small>Answers grounded in this portfolio</small></div>
+    </div>
+    <button id="ai-close" class="icon-btn" type="button" aria-label="Close assistant">✕</button>
+  </div>
   <div id="ai-log" aria-live="polite"></div>
   <div id="ai-chips"></div>
-  <form id="ai-form"><input id="ai-input" placeholder="Ask about my work…" autocomplete="off" aria-label="Your question"><button class="btn primary" type="submit">Send</button></form>
+  <form id="ai-form">
+    <input id="ai-input" placeholder="Ask about my work, awards…" autocomplete="off" aria-label="Your question">
+    <button class="btn primary" type="submit">Send</button>
+  </form>
 </aside>
 
 <script src="js/data.js"></script>
